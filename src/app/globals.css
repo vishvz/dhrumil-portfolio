@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0e1726;
+  --color-panel: #142038;
+  --color-line: #253454;
+  --color-bone: #ece6d8;
+  --color-dim: #9aa7bf;
+  --color-amber: #f5b841;
+  --color-crit: #ff6b5e;
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 0;
+    line-height: 1.6;
+    /* faint engineering grid, fades out below the hero */
+    background-image:
+      linear-gradient(to bottom, transparent 0, var(--color-ink) 100vh),
+      linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+    background-repeat: no-repeat, repeat, repeat;
+    background-position: 0 0, -1px -1px, -1px -1px;
+  }
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+    }
+  }
+}
+
+/* Hero "declassify" moment: each line starts under a redaction bar, bars pull away in sequence. */
+.redact {
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  background: linear-gradient(var(--color-bone), var(--color-bone)) no-repeat right center / 100% 88%;
+  animation: declassify 0.7s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: var(--d, 0.3s);
+}
+.redact-1 { --d: 0.35s; }
+.redact-2 { --d: 0.6s; }
+.redact-3 { --d: 0.85s; }
+@keyframes declassify {
+  to {
+    background-size: 0% 88%;
+  }
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-amber) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 150ms ease, color 150ms ease;
+}
+.link:hover {
+  color: var(--color-amber);
+  text-decoration-color: var(--color-amber);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--color-line);
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease;
+}
+.btn:hover {
+  border-color: var(--color-dim);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--color-amber);
+  border-color: var(--color-amber);
+  color: var(--color-ink);
+}
+.btn-primary:hover {
+  background: #ffc95e;
+  border-color: #ffc95e;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: var(--color-amber);
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+dialog.term::backdrop {
+  background: rgb(5 10 20 / 0.7);
+  backdrop-filter: blur(3px);
+}
+dialog.term[open] {
+  animation: term-in 180ms ease-out;
+}
+@keyframes term-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
